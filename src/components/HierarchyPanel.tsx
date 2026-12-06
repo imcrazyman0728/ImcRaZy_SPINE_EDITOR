@@ -13,9 +13,11 @@ import {
   ArrowUp,
   ArrowDown,
 } from 'lucide-react';
+import { TranslationDict } from '../i18n/translations';
 import { Bone, EditorMode, Slot, SpriteAsset } from '../types/spine';
 
 interface HierarchyPanelProps {
+  t: TranslationDict;
   mode: EditorMode;
   bones: Bone[];
   slots: Slot[];
@@ -35,6 +37,7 @@ interface HierarchyPanelProps {
 }
 
 export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
+  t,
   mode,
   bones,
   slots,
@@ -156,7 +159,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
             padding: '7px 4px',
           }}
         >
-          <BoneIcon size={13} /> Skeleton
+          <BoneIcon size={13} /> {t.tabSkeleton}
         </button>
         <button
           onClick={() => setTab('slots')}
@@ -169,7 +172,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
             padding: '7px 4px',
           }}
         >
-          <Layers size={13} /> Draw Order
+          <Layers size={13} /> {t.tabDrawOrder}
         </button>
         <button
           onClick={() => setTab('assets')}
@@ -182,7 +185,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
             padding: '7px 4px',
           }}
         >
-          <ImageIcon size={13} /> Images
+          <ImageIcon size={13} /> {t.tabImages}
         </button>
       </div>
 
@@ -199,7 +202,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
             }}
           >
             <span style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>
-              BONES ({bones.length})
+              {t.bonesCount} ({bones.length})
             </span>
             <div style={{ display: 'flex', gap: 4 }}>
               <button
@@ -208,7 +211,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
                 title={mode !== 'setup' ? 'Switch to Setup Mode to add bones' : 'Add child bone'}
                 style={{ padding: '2px 6px', fontSize: 11 }}
               >
-                <Plus size={12} /> Bone
+                <Plus size={12} /> {t.addBone}
               </button>
               <button
                 onClick={() => selectedBoneId && onDeleteBone(selectedBoneId)}
@@ -237,7 +240,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
               fontWeight: 600,
             }}
           >
-            SLOTS / DRAW ORDER (Top = Front)
+            {t.slotsHeader}
           </div>
           <div style={{ flex: 1, overflowY: 'auto' }}>
             {sortedSlots.map((slot) => {
@@ -323,14 +326,14 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
             }}
           >
             <span style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600 }}>
-              SPRITES ({assets.length})
+              {t.spritesHeader} ({assets.length})
             </span>
             <button
               onClick={() => fileInputRef.current?.click()}
               className="primary"
               style={{ padding: '2px 8px', fontSize: 11 }}
             >
-              <Upload size={12} /> Upload PNG
+              <Upload size={12} /> {t.uploadPng}
             </button>
             <input
               ref={fileInputRef}
@@ -385,7 +388,7 @@ export const HierarchyPanel: React.FC<HierarchyPanelProps> = ({
                   style={{ width: '100%', fontSize: 10, padding: '2px 4px' }}
                   title="Attach to selected bone"
                 >
-                  + Attach
+                  {t.attachToBone}
                 </button>
               </div>
             ))}

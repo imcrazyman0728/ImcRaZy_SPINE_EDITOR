@@ -1,8 +1,10 @@
 import React from 'react';
 import { KeyRound, RotateCcw } from 'lucide-react';
+import { TranslationDict } from '../i18n/translations';
 import { Bone, BonePose, EditorMode, Slot, SpriteAsset } from '../types/spine';
 
 interface InspectorPanelProps {
+  t: TranslationDict;
   mode: EditorMode;
   selectedBone: Bone | null;
   selectedPose: BonePose | null;
@@ -30,6 +32,7 @@ const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, ch
 );
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
+  t,
   mode,
   selectedBone,
   selectedPose,
@@ -68,12 +71,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           color: 'var(--text-muted)',
         }}
       >
-        INSPECTOR
+        {t.inspector}
       </div>
 
       {!selectedBone && !selectedSlot && (
         <div style={{ padding: 16, color: 'var(--text-dim)', fontSize: 12 }}>
-          Select a bone or slot in the viewport or hierarchy to inspect its properties.
+          {t.inspectorEmpty}
         </div>
       )}
 
@@ -88,7 +91,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             }}
           >
             <span style={{ fontWeight: 600, fontSize: 12, color: mode === 'setup' ? 'var(--setup-color)' : 'var(--animate-color)' }}>
-              Bone: {selectedBone.name}
+              {t.boneLabel}: {selectedBone.name}
             </span>
             {mode === 'animate' && (
               <div style={{ display: 'flex', gap: 4 }}>
@@ -97,7 +100,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   title="Key Translate, Rotate & Scale at current time (K)"
                   style={{ padding: '2px 6px', fontSize: 11, color: 'var(--keyframe-color)' }}
                 >
-                  <KeyRound size={11} /> Key
+                  <KeyRound size={11} /> {t.keyBtn}
                 </button>
                 <button
                   onClick={() => onResetBonePose(selectedBone.id)}
@@ -112,14 +115,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
           {mode === 'setup' && (
             <>
-              <Row label="Name">
+              <Row label={t.name}>
                 <input
                   type="text"
                   value={selectedBone.name}
                   onChange={(e) => onUpdateBoneSetup(selectedBone.id, { name: e.target.value })}
                 />
               </Row>
-              <Row label="Parent">
+              <Row label={t.parent}>
                 <select
                   value={selectedBone.parentId || ''}
                   onChange={(e) =>
@@ -129,7 +132,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   }
                   disabled={!selectedBone.parentId && bones[0]?.id === selectedBone.id}
                 >
-                  <option value="">(Root)</option>
+                  <option value="">{t.rootOption}</option>
                   {bones
                     .filter((b) => b.id !== selectedBone.id)
                     .map((b) => (
@@ -142,7 +145,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </>
           )}
 
-          <Row label="Translate">
+          <Row label={t.translate}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
               <input
                 type="number"
@@ -163,7 +166,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
           </Row>
 
-          <Row label="Rotation">
+          <Row label={t.rotation}>
             <input
               type="number"
               step={1}
@@ -178,7 +181,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             />
           </Row>
 
-          <Row label="Scale">
+          <Row label={t.scale}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
               <input
                 type="number"
@@ -209,7 +212,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
           {mode === 'setup' && (
             <>
-              <Row label="Length">
+              <Row label={t.length}>
                 <input
                   type="number"
                   step={2}
@@ -222,7 +225,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   }
                 />
               </Row>
-              <Row label="Color">
+              <Row label={t.color}>
                 <input
                   type="color"
                   value={selectedBone.color}
@@ -236,7 +239,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           {boneSlots.length > 0 && (
             <div style={{ marginTop: 10 }}>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>
-                Attached Slots
+                {t.attachedSlots}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                 {boneSlots.map((s) => (
@@ -258,23 +261,23 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       {selectedSlot && (
         <div style={{ padding: 10 }}>
           <div style={{ fontWeight: 600, fontSize: 12, marginBottom: 8, color: '#a78bfa' }}>
-            Slot: {selectedSlot.name}
+            {t.slotLabel}: {selectedSlot.name}
           </div>
-          <Row label="Name">
+          <Row label={t.name}>
             <input
               type="text"
               value={selectedSlot.name}
               onChange={(e) => onUpdateSlot(selectedSlot.id, { name: e.target.value })}
             />
           </Row>
-          <Row label="Sprite">
+          <Row label={t.sprite}>
             <select
               value={selectedSlot.assetId || ''}
               onChange={(e) =>
                 onUpdateSlot(selectedSlot.id, { assetId: e.target.value || null })
               }
             >
-              <option value="">(None)</option>
+              <option value="">{t.noneOption}</option>
               {assets.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.name}
@@ -282,7 +285,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               ))}
             </select>
           </Row>
-          <Row label="Offset X/Y">
+          <Row label={t.offsetXY}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
               <input
                 type="number"
@@ -302,7 +305,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               />
             </div>
           </Row>
-          <Row label="Rotation">
+          <Row label={t.rotation}>
             <input
               type="number"
               step={1}
@@ -312,7 +315,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               }
             />
           </Row>
-          <Row label="Scale">
+          <Row label={t.scale}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
               <input
                 type="number"
@@ -332,7 +335,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               />
             </div>
           </Row>
-          <Row label="Opacity">
+          <Row label={t.opacity}>
             <input
               type="number"
               step={0.05}

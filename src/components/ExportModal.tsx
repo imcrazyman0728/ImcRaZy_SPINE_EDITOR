@@ -12,14 +12,16 @@ import {
 } from '../exporters/pixelGifExporter';
 import { exportToSpineZip } from '../exporters/spineExporter';
 import { exportToUnityZip } from '../exporters/unityExporter';
+import { TranslationDict } from '../i18n/translations';
 import { SpineProject } from '../types/spine';
 
 interface ExportModalProps {
+  t: TranslationDict;
   project: SpineProject;
   onClose: () => void;
 }
 
-export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) => {
+export const ExportModal: React.FC<ExportModalProps> = ({ t, project, onClose }) => {
   const [tab, setTab] = useState<'engines' | 'pixelgif'>('engines');
   const [busy, setBusy] = useState<string | null>(null);
   const [progress, setProgress] = useState<number>(0);
@@ -160,7 +162,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
             background: 'var(--bg-panel-alt)',
           }}
         >
-          <span style={{ fontWeight: 600, fontSize: 14 }}>Export Animation & Rig</span>
+          <span style={{ fontWeight: 600, fontSize: 14 }}>{t.exportTitle}</span>
           <button onClick={onClose} style={{ padding: 4 }}>
             <X size={14} />
           </button>
@@ -189,7 +191,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
               fontWeight: tab === 'engines' ? 600 : 400,
             }}
           >
-            <FileArchive size={14} /> Game Engines (Godot / Unity / Spine)
+            <FileArchive size={14} /> {t.tabEngines}
           </button>
           <button
             onClick={() => {
@@ -207,7 +209,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
               fontWeight: tab === 'pixelgif' ? 600 : 400,
             }}
           >
-            <Film size={14} /> Pixel Art GIF
+            <Film size={14} /> {t.tabPixelGif}
           </button>
         </div>
 
@@ -371,7 +373,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
               {/* Pixel GIF Options */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Animation</span>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t.pixelAnimation}</span>
                   <select
                     value={gifOpts.clipId}
                     onChange={(e) => setGifOpts((o) => ({ ...o, clipId: e.target.value }))}
@@ -386,7 +388,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-                    Pixel Size ({gifOpts.pixelSize}px)
+                    {t.pixelSize} ({gifOpts.pixelSize}px)
                   </span>
                   <input
                     type="range"
@@ -401,7 +403,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Output Size</span>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t.outputSize}</span>
                   <select
                     value={gifOpts.outputSize}
                     onChange={(e) =>
@@ -417,7 +419,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>FPS / Colors</span>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t.fpsColors}</span>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                     <select
                       value={gifOpts.fps}
@@ -453,7 +455,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
                       checked={gifOpts.outline}
                       onChange={(e) => setGifOpts((o) => ({ ...o, outline: e.target.checked }))}
                     />
-                    1px 도트 외곽선
+                    {t.pixelOutline}
                   </label>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 5, cursor: 'pointer', fontSize: 11 }}>
                     <input
@@ -463,7 +465,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
                         setGifOpts((o) => ({ ...o, transparent: e.target.checked }))
                       }
                     />
-                    투명 배경
+                    {t.transparentBg}
                   </label>
                   {!gifOpts.transparent && (
                     <input
@@ -484,8 +486,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({ project, onClose }) =>
                   >
                     <Download size={14} />{' '}
                     {busy === 'pixelgif'
-                      ? `Encoding GIF (${Math.round(progress * 100)}%)...`
-                      : 'Download Pixel Art GIF'}
+                      ? `${t.encodingGif} (${Math.round(progress * 100)}%)...`
+                      : t.downloadGif}
                   </button>
                 </div>
               </div>

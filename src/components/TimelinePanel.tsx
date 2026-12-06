@@ -8,6 +8,7 @@ import {
   Trash2,
   KeyRound,
 } from 'lucide-react';
+import { TranslationDict } from '../i18n/translations';
 import {
   AnimationClip,
   Bone,
@@ -23,6 +24,7 @@ export interface SelectedKeyframe {
 }
 
 interface TimelinePanelProps {
+  t: TranslationDict;
   mode: EditorMode;
   bones: Bone[];
   animations: AnimationClip[];
@@ -47,6 +49,7 @@ interface TimelinePanelProps {
 }
 
 export const TimelinePanel: React.FC<TimelinePanelProps> = ({
+  t,
   mode,
   bones,
   animations,
@@ -134,7 +137,7 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Anim:</span>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t.animLabel}</span>
           <select
             value={activeClip?.id || ''}
             onChange={(e) => onSelectClip(e.target.value)}
@@ -190,7 +193,7 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
 
         {activeClip && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, color: 'var(--text-muted)' }}>
-            <span>Dur:</span>
+            <span>{t.durLabel}</span>
             <input
               type="number"
               step={0.1}
@@ -201,7 +204,7 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
               }
               style={{ width: 50 }}
             />
-            <span>FPS:</span>
+            <span>{t.fpsLabel}</span>
             <input
               type="number"
               step={1}
@@ -220,7 +223,7 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
 
         {selectedKeyframe && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Curve:</span>
+            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{t.curveLabel}</span>
             <select
               value={selectedKfCurve}
               onChange={(e) => onSetKeyframeCurve(selectedKeyframe, e.target.value as CurveType)}
@@ -247,7 +250,7 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
           title="Automatically insert keyframes when transforming bones in Animate Mode"
           style={{ padding: '3px 8px', fontSize: 11 }}
         >
-          <KeyRound size={12} /> Auto-Key: {autoKey ? 'ON' : 'OFF'}
+          <KeyRound size={12} /> {t.autoKey}: {autoKey ? 'ON' : 'OFF'}
         </button>
       </div>
 
@@ -263,14 +266,14 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
             fontSize: 12,
           }}
         >
-          Setup Mode — Switch to <strong style={{ color: 'var(--animate-color)', margin: '0 5px' }}>Animate Mode</strong> in the top bar to edit keyframes & play animations.
+          {t.setupTimelineMsg}
         </div>
       ) : (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
           {/* Ruler Row */}
           <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', background: '#171a20' }}>
             <div style={{ width: 190, padding: '4px 10px', fontSize: 11, color: 'var(--text-muted)', borderRight: '1px solid var(--border)' }}>
-              Dopesheet
+              {t.dopesheet}
             </div>
             <div
               ref={trackAreaRef}
@@ -333,19 +336,19 @@ export const TimelinePanel: React.FC<TimelinePanelProps> = ({
               const tracks: Array<{ key: TrackType; label: string; color: string; times: number[] }> = [
                 {
                   key: 'translate',
-                  label: 'Translate',
+                  label: t.trackTranslate,
                   color: '#38bdf8',
                   times: tl?.translate.map((k) => k.time) || [],
                 },
                 {
                   key: 'rotate',
-                  label: 'Rotate',
+                  label: t.trackRotate,
                   color: '#f59e0b',
                   times: tl?.rotate.map((k) => k.time) || [],
                 },
                 {
                   key: 'scale',
-                  label: 'Scale',
+                  label: t.trackScale,
                   color: '#a78bfa',
                   times: tl?.scale.map((k) => k.time) || [],
                 },

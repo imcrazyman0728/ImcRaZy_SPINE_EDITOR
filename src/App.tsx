@@ -12,16 +12,19 @@ import {
   Move,
   Plus,
   RotateCw,
+  Settings,
   Maximize2,
   Sparkles,
 } from 'lucide-react';
 import { ExportModal } from './components/ExportModal';
 import { HierarchyPanel } from './components/HierarchyPanel';
 import { InspectorPanel } from './components/InspectorPanel';
+import { SettingsModal } from './components/SettingsModal';
 import { SelectedKeyframe, TimelinePanel } from './components/TimelinePanel';
 import { ViewportCanvas } from './components/ViewportCanvas';
 import { createEmptyProject, createSampleProject } from './engine/sampleRig';
 import { evaluateAnimationPose, getDescendantIds } from './engine/skeletonMath';
+import { Language, translations } from './i18n/translations';
 import {
   AnimationClip,
   Bone,
@@ -65,7 +68,19 @@ export function App() {
   const [showGrid, setShowGrid] = useState<boolean>(true);
   const [onionSkin, setOnionSkin] = useState<boolean>(false);
   const [showExport, setShowExport] = useState<boolean>(false);
+  const [showSettings, setShowSettings] = useState<boolean>(false);
+  const [language, setLanguage] = useState<Language>(() => {
+    const saved = localStorage.getItem('imcrazy_spine_lang');
+    return saved === 'en' || saved === 'ko' ? saved : 'ko';
+  });
   const [selectedKeyframe, setSelectedKeyframe] = useState<SelectedKeyframe | null>(null);
+
+  const t = translations[language];
+
+  const handleChangeLanguage = (lang: Language) => {
+    setLanguage(lang);
+    localStorage.setItem('imcrazy_spine_lang', lang);
+  };
 
   const projectInputRef = useRef<HTMLInputElement>(null);
 
@@ -426,7 +441,7 @@ export function App() {
               fontWeight: mode === 'setup' ? 600 : 400,
             }}
           >
-            Setup
+            {t.setup}
           </button>
           <button
             onClick={() => {
@@ -442,7 +457,7 @@ export function App() {
               fontWeight: mode === 'animate' ? 600 : 400,
             }}
           >
-            Animate
+            {t.animate}
           </button>
         </div>
 
@@ -453,28 +468,28 @@ export function App() {
           <button
             onClick={() => setTool('select')}
             className={tool === 'select' ? 'active-tool' : ''}
-            title="Select / Pose (Q)"
+            title={t.toolSelect}
           >
             <MousePointer size={13} />
           </button>
           <button
             onClick={() => setTool('translate')}
             className={tool === 'translate' ? 'active-tool' : ''}
-            title="Translate (W)"
+            title={t.toolTranslate}
           >
             <Move size={13} />
           </button>
           <button
             onClick={() => setTool('rotate')}
             className={tool === 'rotate' ? 'active-tool' : ''}
-            title="Rotate (E)"
+            title={t.toolRotate}
           >
             <RotateCw size={13} />
           </button>
           <button
             onClick={() => setTool('scale')}
             className={tool === 'scale' ? 'active-tool' : ''}
-            title="Scale (R)"
+            title={t.toolScale}
           >
             <Maximize2 size={13} />
           </button>
@@ -482,14 +497,14 @@ export function App() {
             onClick={() => setTool('createBone')}
             disabled={mode !== 'setup'}
             className={tool === 'createBone' ? 'active-tool' : ''}
-            title="Create Bone (B) — Setup Mode only"
+            title={t.toolCreateBone}
           >
-            <Plus size={13} /> Bone
+            <Plus size={13} /> {t.addBone}
           </button>
           <button
             onClick={() => setTool('pan')}
             className={tool === 'pan' ? 'active-tool' : ''}
-            title="Pan View (or Space + Drag)"
+            title={t.toolPan}
           >
             <Hand size={13} />
           </button>
@@ -502,14 +517,14 @@ export function App() {
           <button
             onClick={() => setShowBones((v) => !v)}
             className={showBones ? 'active-tool' : ''}
-            title="Toggle Bones"
+            title={t.bones}
           >
-            <Eye size={13} /> Bones
+            <Eye size={13} /> {t.bones}
           </button>
           <button
             onClick={() => setShowGrid((v) => !v)}
             className={showGrid ? 'active-tool' : ''}
-            title="Toggle Grid"
+            title={t.showGridDefault}
           >
             <Grid size={13} />
           </button>
@@ -517,9 +532,9 @@ export function App() {
             <button
               onClick={() => setOnionSkin((v) => !v)}
               className={onionSkin ? 'active-tool' : ''}
-              title="Toggle Onion Skinning"
+              title={t.onion}
             >
-              <Layers size={13} /> Onion
+              <Layers size={13} /> {t.onion}
             </button>
           )}
         </div>
@@ -538,9 +553,9 @@ export function App() {
             setSelectedKeyframe(null);
             setCurrentTime(0);
           }}
-          title="Create New Empty Project (without HeroRig)"
+          title={t.newProject}
         >
-          <FilePlus size={13} /> New
+          <FilePlus size={13} /> {t.newProject}
         </button>
 
         <button
@@ -551,13 +566,13 @@ export function App() {
             setSelectedBoneId('torso');
             setCurrentTime(0);
           }}
-          title="Reset to Demo Hero Rig"
+          title={t.demoRig}
         >
-          <Sparkles size={13} /> Demo Rig
+          <Sparkles size={13} /> {t.demoRig}
         </button>
 
         <button onClick={() => projectInputRef.current?.click()} title="Open .wspine.json">
-          <FolderOpen size={13} /> Open
+          <FolderOpen size={13} /> {t.open}
         </button>
         <input
           ref={projectInputRef}
@@ -572,14 +587,19 @@ export function App() {
           }}
         />
 
+        <button onClick={() => setShowSettings(true)} title={t.settings}>
+          <Settings size={13} /> {t.settings}
+        </button>
+
         <button className="primary" onClick={() => setShowExport(true)}>
-          <Download size={13} /> Export (Godot / Unity / Spine)
+          <Download size={13} /> {t.exportBtn}
         </button>
       </div>
 
       {/* Main Workspace */}
       <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
         <HierarchyPanel
+          t={t}
           mode={mode}
           bones={project.bones}
           slots={project.slots}
@@ -633,6 +653,7 @@ export function App() {
         />
 
         <InspectorPanel
+          t={t}
           mode={mode}
           selectedBone={selectedBone}
           selectedPose={selectedPose ?? null}
@@ -656,6 +677,7 @@ export function App() {
 
       {/* Bottom Timeline */}
       <TimelinePanel
+        t={t}
         mode={mode}
         bones={project.bones}
         animations={project.animations}
@@ -766,7 +788,22 @@ export function App() {
       />
 
       {showExport && (
-        <ExportModal project={project} onClose={() => setShowExport(false)} />
+        <ExportModal t={t} project={project} onClose={() => setShowExport(false)} />
+      )}
+
+      {showSettings && (
+        <SettingsModal
+          t={t}
+          language={language}
+          showBones={showBones}
+          showGrid={showGrid}
+          autoKey={autoKey}
+          onChangeLanguage={handleChangeLanguage}
+          onToggleShowBones={() => setShowBones((v) => !v)}
+          onToggleShowGrid={() => setShowGrid((v) => !v)}
+          onToggleAutoKey={() => setAutoKey((v) => !v)}
+          onClose={() => setShowSettings(false)}
+        />
       )}
     </div>
   );
