@@ -3,6 +3,7 @@ import {
   Bone as BoneIcon,
   Download,
   Eye,
+  FilePlus,
   FolderOpen,
   Grid,
   Hand,
@@ -19,7 +20,7 @@ import { HierarchyPanel } from './components/HierarchyPanel';
 import { InspectorPanel } from './components/InspectorPanel';
 import { SelectedKeyframe, TimelinePanel } from './components/TimelinePanel';
 import { ViewportCanvas } from './components/ViewportCanvas';
-import { createSampleProject } from './engine/sampleRig';
+import { createEmptyProject, createSampleProject } from './engine/sampleRig';
 import { evaluateAnimationPose, getDescendantIds } from './engine/skeletonMath';
 import {
   AnimationClip,
@@ -526,6 +527,22 @@ export function App() {
         <div style={{ flex: 1 }} />
 
         {/* File & Export */}
+        <button
+          onClick={() => {
+            setIsPlaying(false);
+            setMode('setup');
+            setProject(createEmptyProject());
+            setActiveClipId('anim_1');
+            setSelectedBoneId('root');
+            setSelectedSlotId(null);
+            setSelectedKeyframe(null);
+            setCurrentTime(0);
+          }}
+          title="Create New Empty Project (without HeroRig)"
+        >
+          <FilePlus size={13} /> New
+        </button>
+
         <button
           onClick={() => {
             setIsPlaying(false);

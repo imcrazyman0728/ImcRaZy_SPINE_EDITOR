@@ -86,6 +86,39 @@ function makeSampleAssets(): SpriteAsset[] {
   ];
 }
 
+export function createEmptyProject(name = 'NewCharacter'): SpineProject {
+  return {
+    name,
+    assets: [],
+    bones: [
+      {
+        id: 'root',
+        name: 'root',
+        parentId: null,
+        x: 0,
+        y: 80,
+        rotation: 0,
+        scaleX: 1,
+        scaleY: 1,
+        length: 50,
+        color: '#f59e0b',
+        visible: true,
+      },
+    ],
+    slots: [],
+    animations: [
+      {
+        id: 'anim_1',
+        name: 'idle',
+        duration: 1.0,
+        fps: 30,
+        loop: true,
+        timelines: {},
+      },
+    ],
+  };
+}
+
 export function createSampleProject(): SpineProject {
   const assets = makeSampleAssets();
 
